@@ -12,7 +12,15 @@ namespace Assignment_06
         private decimal _deliveryFee;
 
 
-        public string TrackingCode { get => _trackingCode; }
+        public string TrackingCode
+        {
+            get { return _trackingCode; }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                    _trackingCode = value;
+            }
+        }
         public string Description
         {
             get => _description;
@@ -45,10 +53,10 @@ namespace Assignment_06
             Destination = default;
         }
 
-        //public Shipment(string trackingCode) : this("Unknown", 1.0, 50m)
-        //{
-        //    _trackingCode = trackingCode;
-        //}
+        public Shipment(string trackingCode) : this()
+        {
+            _trackingCode = trackingCode;
+        }
 
 
         public Shipment(string trackingCode,string description , double weight , decimal deliveryFee , DeliveryAddress destination )

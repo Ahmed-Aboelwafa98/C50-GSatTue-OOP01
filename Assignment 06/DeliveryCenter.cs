@@ -10,8 +10,6 @@ namespace Assignment_06
     {
         private const int Capacity = 10;
         private Shipment[] _shipments;
-
-
         private Shipment[] Items
         {
             get
@@ -21,8 +19,6 @@ namespace Assignment_06
                 return _shipments;
             }
         }
-
-
         public Shipment this[int index]
         {
             get
@@ -38,7 +34,6 @@ namespace Assignment_06
                 Items[index] = value;
             }
         }
-
 
         public Shipment this[string trackingCode]
         {
