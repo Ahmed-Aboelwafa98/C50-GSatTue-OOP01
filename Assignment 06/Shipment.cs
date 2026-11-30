@@ -36,12 +36,19 @@ namespace Assignment_06
             return DeliveryFee + ((decimal)Weight * 5);
         }
 
-
-
-        public Shipment(string trackingCode)
+        public Shipment() 
         {
-            _trackingCode = trackingCode;
+            _trackingCode = TrackingCode;
+            _description = "Unknown";
+            _weight = 1.0;
+            _deliveryFee = 50m;
+            Destination = default;
         }
+
+        //public Shipment(string trackingCode) : this("Unknown", 1.0, 50m)
+        //{
+        //    _trackingCode = trackingCode;
+        //}
 
 
         public Shipment(string trackingCode,string description , double weight , decimal deliveryFee , DeliveryAddress destination )
@@ -66,6 +73,23 @@ namespace Assignment_06
         public override string ToString()
         {
             return $"Tracking Code: {TrackingCode}, Description: {Description}, Weight: {Weight}, Delivery Fee: {DeliveryFee}, Destination: {Destination.GetFullAddress()}";
+        }
+
+        public void UpdateDeliveryFee(decimal newFee)
+        {
+            if (newFee > 0)
+            {
+                DeliveryFee = newFee;
+            }
+        }
+
+        public void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code: {TrackingCode}");
+            Console.WriteLine($"Description: {Description}");
+            Console.WriteLine($"Weight: {Weight}");
+            Console.WriteLine($"Delivery Fee: {DeliveryFee}");
+            Console.WriteLine($"Destination: {Destination.GetFullAddress()}");
         }
     }
 }
