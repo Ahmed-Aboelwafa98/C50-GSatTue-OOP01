@@ -1,0 +1,64 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Assignment_06
+{
+    internal struct Shipment
+    {
+        private string _trackingCode;
+        private string _description;
+        private double _weight;
+        private decimal _deliveryFee;
+
+
+        public string TrackingCode { get => _trackingCode; }
+        public string Description
+        {
+            get => _description;
+            set { if (!string.IsNullOrEmpty(value)) _description = value; }
+        }
+        public double Weight
+        {
+            get => _weight;
+            set { if (value > 0) _weight = value; }
+        }
+        public decimal DeliveryFee
+        {
+            get => _deliveryFee;
+            private set { if (value >= 0) _deliveryFee = value; }
+        }
+        public DeliveryAddress Destination { get; set; }
+       
+        
+        public decimal EstimatedCost()
+        {
+            return DeliveryFee + ((decimal)Weight * 5);
+        }
+
+
+
+        public Shipment(string trackingCode)
+        {
+            _trackingCode = trackingCode;
+        }
+
+
+        public Shipment(string description = "UnKnown", double weight = 1, decimal deliveryFee = 50, DeliveryAddress destination = default)
+        {
+            _description = description;
+            _weight = weight;
+            _deliveryFee = deliveryFee;
+            Destination = destination;
+        }
+        
+            
+        
+
+
+        public override string ToString()
+        {
+            return $"Tracking Code: {TrackingCode}, Description: {Description}, Weight: {Weight}, Delivery Fee: {DeliveryFee}, Destination: {Destination.GetFullAddress()}";
+        }
+    }
+}

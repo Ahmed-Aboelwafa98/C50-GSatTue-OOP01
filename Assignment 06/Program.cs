@@ -4,6 +4,7 @@
     {
         static void Main(string[] args)
         {
+
             #region Q01
             //a) What happens when a DeliveryAddress variable is copied into another variable and the copy is modified?
             //it strackt so when it copy it will copy the reference(same varyables) to the same object in memory and if i want to change any thing in the copy referense in dosent change in the first refrens
@@ -22,10 +23,19 @@
             #endregion
             #region Q03
             //1. Create a DeliveryAddress struct with://Part02
-            DeliveryAddress deliveryAddress = new DeliveryAddress("City", "Street", 123);
-            Console.WriteLine(deliveryAddress.GetFullAddress());
+            //DeliveryAddress deliveryAddress = new DeliveryAddress("City", "Street", 123);
+            //Console.WriteLine(deliveryAddress.GetFullAddress());
+            #endregion
+            #region Q part02
+            //Shipment s = new Shipment("123456789");
+            //Console.WriteLine(s);
+            Console.WriteLine("#################################################");
+            Shipment s = new Shipment();
+            Console.WriteLine(s);
+
             #endregion
         }
 
     }
 }
+
