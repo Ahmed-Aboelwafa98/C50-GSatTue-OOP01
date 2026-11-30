@@ -94,12 +94,11 @@
                     Console.WriteLine("Shipment added successfully.");
                 else
                     Console.WriteLine("Failed to add shipment.");
-               
-                Console.WriteLine("Your order");
-
+                Console.WriteLine("############################################");
                 Shipment s = center[i];
-                s.PrintShipment();  
-                
+                Console.WriteLine($"Your order is :{s}");
+
+                //Console.WriteLine(s);
             }
           
 

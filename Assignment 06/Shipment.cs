@@ -80,7 +80,7 @@ namespace Assignment_06
 
         public override string ToString()
         {
-            return $"Tracking Code: {TrackingCode}, Description: {Description}, Weight: {Weight}, Delivery Fee: {DeliveryFee}, Destination: {Destination.GetFullAddress()}";
+            return $"Tracking Code: {TrackingCode}, Description: {Description}, Weight: {Weight} KG , Delivery Fee: {DeliveryFee} EGP, Destination: {Destination.GetFullAddress()}";
         }
 
         public void UpdateDeliveryFee(decimal newFee)
