@@ -10,6 +10,16 @@
             //b) What happens when a Customer variable is copied into another variable and one variable modifies the object
             //Customer variable is a class and when i copy it carry the same refrens and any change will be change in both of them
             #endregion
-        }
+            #region Q02
+            //a) a) Identify at least three problems with this design from an encapsulation perspective.
+            //1- any one can see it 
+            //2- any one can change in its value
+            //3- cannt control 
+            //4- cannt validate the value
+
+            //b) b) How can private fields and public properties improve this design?
+            //make the fields private and create public properties to get an set the value and make control validation
+            #endregion
+    }
     }
 }
