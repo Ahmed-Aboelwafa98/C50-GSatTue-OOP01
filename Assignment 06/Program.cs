@@ -4,7 +4,7 @@
     {
         static void Main(string[] args)
         {
-            #region Q1
+            #region Q01
             //a) What happens when a DeliveryAddress variable is copied into another variable and the copy is modified?
             //it strackt so when it copy it will copy the reference(same varyables) to the same object in memory and if i want to change any thing in the copy referense in dosent change in the first refrens
             //b) What happens when a Customer variable is copied into another variable and one variable modifies the object
@@ -20,6 +20,12 @@
             //b) b) How can private fields and public properties improve this design?
             //make the fields private and create public properties to get an set the value and make control validation
             #endregion
-    }
+            #region Q03
+            //1. Create a DeliveryAddress struct with://Part02
+            DeliveryAddress deliveryAddress = new DeliveryAddress("City", "Street", 123);
+            Console.WriteLine(deliveryAddress.GetFullAddress());
+            #endregion
+        }
+
     }
 }
