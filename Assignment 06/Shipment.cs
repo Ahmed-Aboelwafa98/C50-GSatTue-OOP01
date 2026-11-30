@@ -26,7 +26,7 @@ namespace Assignment_06
         public decimal DeliveryFee
         {
             get => _deliveryFee;
-            private set { if (value >= 0) _deliveryFee = value; }
+             set { if (value >= 0) _deliveryFee = value; }
         }
         public DeliveryAddress Destination { get; set; }
        

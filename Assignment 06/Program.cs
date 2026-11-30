@@ -2,6 +2,8 @@
 {
     internal class Program
     {
+        public static string DeliveryFee { get; private set; }
+
         static void Main(string[] args)
         {
             #region Q01
@@ -54,8 +56,66 @@
             //s.PrintShipment();
 
             #endregion
+            #region Q06
+            DeliveryCenter center = new DeliveryCenter();
+            for(int i = 0; i <= 2; i++)
+            {
+                Console.WriteLine($"Enter your shipment {i + 1} data ");
+                Console.Write("Enter TrackCode : ");
+                string trackCode = Console.ReadLine();
+
+                Console.WriteLine("Enter Description : ");
+                string description = Console.ReadLine();
+
+                Console.WriteLine("Enter Weight : ");
+                double weight = double.Parse(Console.ReadLine());
+
+                Console.WriteLine("Enter DeliveryFee : ");
+                decimal fee = decimal.Parse(Console.ReadLine());
+
+                Console.Write("City: ");
+                string city = Console.ReadLine();
+
+                Console.Write("Street: ");
+                string street = Console.ReadLine();
+
+                Console.Write("Building Number: ");
+                int buildingNumber = int.Parse(Console.ReadLine());
+
+                Shipment shipment = new Shipment(trackCode);
+
+                shipment.Description = description;
+                shipment.Weight = weight;
+                shipment.DeliveryFee = fee;
+                shipment.Destination = new DeliveryAddress(city, street, buildingNumber);
+               
+                if (center.AddShipment(shipment))
+                    Console.WriteLine("Shipment added successfully.");
+                else
+                    Console.WriteLine("Failed to add shipment.");
+
+                Console.WriteLine("");
+                for (int j = 0; j< 3; j++)
+                {
+                    Shipment s = center[j];
+                    Console.WriteLine($"Tracking Code: {s.TrackingCode}");
+                    Console.WriteLine($"Description: {s.Description}");
+                    Console.WriteLine($"Weight: {s.Weight} KG");
+                    Console.WriteLine($"Delivery Fee: {s.DeliveryFee} EGP");
+                    Console.WriteLine($"Destination: {s.Destination.GetFullAddress()}");
+                    Console.WriteLine($"Estimated Cost: {s.EstimatedCost()} EGP");
+                    Console.WriteLine();
+                }
+
+            }
+                
+
+            }
+
+
+            #endregion
         }
 
     }
-}
+
 
