@@ -44,6 +44,16 @@ namespace Assignment_06
         }
 
 
+        public Shipment(string trackingCode,string description , double weight , decimal deliveryFee , DeliveryAddress destination )
+        {
+            _trackingCode = trackingCode;
+            _description = description;
+            _weight = weight;
+            _deliveryFee = deliveryFee;
+            Destination = destination;
+        }
+
+
         public Shipment(string description = "UnKnown", double weight = 1, decimal deliveryFee = 50, DeliveryAddress destination = default)
         {
             _description = description;
@@ -51,9 +61,6 @@ namespace Assignment_06
             _deliveryFee = deliveryFee;
             Destination = destination;
         }
-        
-            
-        
 
 
         public override string ToString()
