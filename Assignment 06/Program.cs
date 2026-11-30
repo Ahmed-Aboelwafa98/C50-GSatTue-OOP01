@@ -94,24 +94,19 @@
                     Console.WriteLine("Shipment added successfully.");
                 else
                     Console.WriteLine("Failed to add shipment.");
-            }
+               
                 Console.WriteLine("Your order");
-                for (int i = 0; i< 3; i++)
-                {
-                    Shipment s = center[i];
-                    Console.WriteLine($"Tracking Code: {s.TrackingCode}");
-                    Console.WriteLine($"Description: {s.Description}");
-                    Console.WriteLine($"Weight: {s.Weight} KG");
-                    Console.WriteLine($"Delivery Fee: {s.DeliveryFee} EGP");
-                    Console.WriteLine($"Destination: {s.Destination.GetFullAddress()}");
-                    Console.WriteLine($"Estimated Cost: {s.EstimatedCost()} EGP");
-                    Console.WriteLine(s);
-                }
 
-            }
+                Shipment s = center[i];
+                s.PrintShipment();  
                 
+            }
+          
 
             #endregion
+        }
+                
+
             }
 
 

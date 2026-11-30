@@ -44,14 +44,14 @@ namespace Assignment_06
             return DeliveryFee + ((decimal)Weight * 5);
         }
 
-        public Shipment() 
-        {
-            _trackingCode = TrackingCode;
-            _description = "Unknown";
-            _weight = 1.0;
-            _deliveryFee = 50m;
-            Destination = default;
-        }
+        //public Shipment() 
+        //{
+        //    _trackingCode = TrackingCode;
+        //    _description = "Unknown";
+        //    _weight = 1.0;
+        //    _deliveryFee = 50m;
+        //    Destination = default;
+        //}
 
         public Shipment(string trackingCode) : this()
         {
@@ -59,23 +59,23 @@ namespace Assignment_06
         }
 
 
-        public Shipment(string trackingCode,string description , double weight , decimal deliveryFee , DeliveryAddress destination )
-        {
-            _trackingCode = trackingCode;
-            _description = description;
-            _weight = weight;
-            _deliveryFee = deliveryFee;
-            Destination = destination;
-        }
+        //public Shipment(string trackingCode,string description , double weight , decimal deliveryFee , DeliveryAddress destination )
+        //{
+        //    _trackingCode = trackingCode;
+        //    _description = description;
+        //    _weight = weight;
+        //    _deliveryFee = deliveryFee;
+        //    Destination = destination;
+        //}
 
 
-        public Shipment(string description = "UnKnown", double weight = 1, decimal deliveryFee = 50, DeliveryAddress destination = default)
-        {
-            _description = description;
-            _weight = weight;
-            _deliveryFee = deliveryFee;
-            Destination = destination;
-        }
+        //public Shipment(string description = "UnKnown", double weight = 1, decimal deliveryFee = 50, DeliveryAddress destination = default)
+        //{
+        //    _description = description;
+        //    _weight = weight;
+        //    _deliveryFee = deliveryFee;
+        //    Destination = destination;
+        //}
 
 
         public override string ToString()
